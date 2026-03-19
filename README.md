@@ -1,14 +1,32 @@
-# DCGAN-Fashion-MNIST
-<b>Fashion MNIST</b> dataset is directly downloaded from <b>tf.keras.datasets</b><br>
-Composed of <b>60,000 training images</b> and <b>10,000 test images</b><br>
-Dimension of each image is <b>28x28</b><br>
+## 🔄 Workflow
 
-Random Gaussian noise is added to make sure we get <b>realistic images</b> and not the <b>exact images</b><br>
+### 📌 Data Processing
+- Load dataset (Fashion MNIST)  
+- Normalize pixel values  
+- Reshape images to match CNN input format  
+- Create batches for training  
 
-To improve DCGAN model performance (use GPU/Colab for these cases)
-1. Increase the number of epochs
-2. Increase the number of layers for Generator and Discriminator
+---
 
-To use custom images of different dimensions
-1. Make changes in input size of Discriminator
-2. Modify layers in both Generator and Discriminator accordingly
+### 🧠 Model Architecture
+- Build Generator network (Dense → Reshape → Conv layers)  
+- Build Discriminator network (Conv → LeakyReLU → Dropout)  
+- Combine Generator and Discriminator into GAN  
+
+---
+
+### ⚙️ Training Pipeline
+- Generate random noise as input to Generator  
+- Create fake images using Generator  
+- Train Discriminator on real and fake images  
+- Train Generator to fool Discriminator  
+- Alternate training between Generator and Discriminator  
+- Train model over multiple epochs  
+
+---
+
+## 🛠️ Core Packages Used
+
+- TensorFlow / Keras  
+- NumPy  
+- Matplotlib  
